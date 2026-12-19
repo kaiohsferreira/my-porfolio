@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type KeyboardEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 import { SkillMonogram } from '@/components/ui/SkillMonogram'
 import { useLanguage } from '@/context/LanguageContext'
 import { usePortfolioContent } from '@/context/PortfolioContentContext'
@@ -176,6 +176,15 @@ export function SkillBinder({ state }: { state: SkillShelvesState }) {
   const shelfName = useShelfName()
   const { shelves, shelfIndex, cardIndex, pickCard } = state
   const shelf = shelves[shelfIndex]
+  const wheel = useRef<HTMLDivElement>(null)
+  // Marca que a troca veio do teclado: o foco precisa seguir a ficha que chegou ao meio.
+  const followFocus = useRef(false)
+
+  useEffect(() => {
+    if (!followFocus.current) return
+    followFocus.current = false
+    wheel.current?.querySelector<HTMLElement>('[aria-current="true"]')?.focus()
+  }, [cardIndex])
 
   if (!shelf) return null
 
@@ -188,13 +197,11 @@ export function SkillBinder({ state }: { state: SkillShelvesState }) {
 
   const onKeyDown = (event: KeyboardEvent) => {
     if (event.target instanceof HTMLInputElement) return
-    if (event.key === 'ArrowDown') {
-      event.preventDefault()
-      step(1)
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault()
-      step(-1)
-    }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+    event.preventDefault()
+    // A ficha em foco vai sair do meio (e talvez de vista): o foco acompanha a nova ficha ativa.
+    followFocus.current = count > 1
+    step(event.key === 'ArrowDown' ? 1 : -1)
   }
 
   return (
@@ -207,6 +214,7 @@ export function SkillBinder({ state }: { state: SkillShelvesState }) {
       </div>
 
       <div
+        ref={wheel}
         className="bk-binder"
         role="group"
         aria-roledescription={t('carrossel', 'carousel')}
@@ -226,6 +234,8 @@ export function SkillBinder({ state }: { state: SkillShelvesState }) {
               type="button"
               className="bk-card"
               aria-current={offset === 0 ? 'true' : undefined}
+              // Uma parada de Tab só: a ficha do meio. As vizinhas seguem clicáveis e as setas giram.
+              tabIndex={offset === 0 ? 0 : -1}
               onClick={() => pickCard(index)}
               style={{
                 transform: `perspective(1100px) translateZ(-${WHEEL_RADIUS}px) rotateX(${angle}deg) translateZ(${WHEEL_RADIUS}px)`,

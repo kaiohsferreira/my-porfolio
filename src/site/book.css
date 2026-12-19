@@ -958,3 +958,17 @@ body.book-mode::before { display: none; }
 .bk.is-narrow .bk-project h3 { font-size: 34px; }
 .bk.is-narrow .bk-links a { font-size: 20px; }
 .bk.is-narrow .bk-carousel { height: 300px; }
+
+/* ── Menos movimento: nada anima, a página troca na hora ── */
+@media (prefers-reduced-motion: reduce) {
+  .bk *,
+  .bk *::before,
+  .bk *::after,
+  .pv-backdrop,
+  .pv-backdrop * {
+    transition: none !important;
+    animation: none !important;
+  }
+  /* Parados, mas à vista: cada morcego fica no seu ponto do céu. */
+  .bk-sky-flight { transform: translateX(var(--rest, 50vw)); }
+}

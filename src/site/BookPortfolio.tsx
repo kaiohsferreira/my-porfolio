@@ -81,6 +81,17 @@ export function BookPortfolio() {
     return () => document.body.classList.remove('book-mode')
   }, [])
 
+  // O leitor de tela escolhe a pronúncia pelo idioma do documento.
+  useEffect(() => {
+    const root = document.documentElement
+    const original = root.lang
+    root.lang = lang === 'pt' ? 'pt-BR' : 'en'
+    // O painel admin é só em português: ao sair da vitrine o documento volta ao que era.
+    return () => {
+      root.lang = original
+    }
+  }, [lang])
+
   // A inclinação é escrita direto no elemento: passar pelo estado do React re-renderizaria o
   // livro inteiro a cada movimento do mouse.
   const applyTilt = useCallback(() => {
