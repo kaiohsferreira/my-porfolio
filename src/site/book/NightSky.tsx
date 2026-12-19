@@ -34,12 +34,14 @@ interface SkyBatFlight {
   duration: string
   /** Atraso negativo: o morcego já começa no meio do caminho. */
   delay: string
+  /** Onde o morcego fica parado quando o visitante pede menos movimento. */
+  rest: string
 }
 
 const FLIGHTS: SkyBatFlight[] = [
-  { top: '36%', width: '46px', opacity: 0.5, duration: '34s', delay: '-6s' },
-  { top: '11%', width: '30px', opacity: 0.34, duration: '47s', delay: '-30s' },
-  { top: '52%', width: '58px', opacity: 0.6, duration: '27s', delay: '-17s' },
+  { top: '36%', width: '46px', opacity: 0.5, duration: '34s', delay: '-6s', rest: '12vw' },
+  { top: '11%', width: '30px', opacity: 0.34, duration: '47s', delay: '-30s', rest: '84vw' },
+  { top: '52%', width: '58px', opacity: 0.6, duration: '27s', delay: '-17s', rest: '71vw' },
 ]
 
 function Windows({ points, group }: { points: ReadonlyArray<readonly [number, number]>; group: 'a' | 'b' }) {
@@ -88,6 +90,7 @@ export function NightSky() {
               opacity: flight.opacity,
               animationDuration: flight.duration,
               animationDelay: flight.delay,
+              '--rest': flight.rest,
             } as CSSProperties
           }
         >

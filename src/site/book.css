@@ -947,3 +947,14 @@ body.book-mode::before { display: none; }
 @keyframes bk-fog { from { transform: translateX(0); } to { transform: translateX(38%); } }
 @keyframes bk-fly { from { transform: translateX(-14vw); } to { transform: translateX(112vw); } }
 @keyframes bk-wave { from { transform: translateY(-16px); } to { transform: translateY(16px); } }
+
+/* ── Abaixo de 860px: uma página por vez, com menos margem ── */
+/* A capa fica de fora: a margem dela acompanha a largura da página. */
+.bk.is-narrow .bk-face:not(.bk-cover) .bk-ct { padding: 24px 24px 0; }
+.bk.is-narrow .bk-body { margin-right: -18px; padding-right: 18px; }
+.bk.is-narrow .bk-h2 { font-size: 40px; }
+.bk.is-narrow .bk-h2.is-big { font-size: 44px; }
+.bk.is-narrow .bk-contact-lead { font-size: 20px; }
+.bk.is-narrow .bk-project h3 { font-size: 34px; }
+.bk.is-narrow .bk-links a { font-size: 20px; }
+.bk.is-narrow .bk-carousel { height: 300px; }
