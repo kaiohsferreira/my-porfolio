@@ -1,0 +1,352 @@
+/* ─── LIVRO 3D · paleta Sombra ───────────────────────────────────────────────────────────────
+   A vitrine pública é um livro: cada capítulo ocupa duas páginas e navegar é virar a folha.
+   Especificação e medidas em design/redesign-livro-3d/README.md.
+
+   Os tokens ficam no body (classe posta pelo BookPortfolio) e não na raiz do livro, porque o
+   modal de prévia de projeto é um portal no body e precisa das mesmas cores. */
+body.book-mode {
+  --cv: #0c0d10;  /* capa e contracapa */
+  --ac: #ffd400;  /* destaque */
+  --oa: #141000;  /* texto sobre o destaque */
+  --oc: #f2f2f0;  /* texto sobre a capa */
+  --oc2: #b9bcc4; /* texto secundário sobre a capa */
+  --pp: #1b1d22;  /* papel */
+  --cd: #24272d;  /* cartões sobre o papel */
+  --sf: #2a2d34;  /* preenchimento suave */
+  --ink: #f2f2f0; /* texto principal */
+  --tx: #c9cbd1;  /* texto de corpo */
+  --mu: #9ea1aa;  /* texto discreto */
+  --lk: #ffd400;  /* links e rótulos */
+  --ln: #363941;  /* linhas */
+  --ln2: #555964; /* bordas fortes */
+  --pl: #1d1f24;  /* pílulas sobre o cenário */
+  --st: #f2f2f0;  /* texto sobre o cenário */
+  --er: #ff8a70;  /* erro */
+  --sk1: #131417; /* filetes da pilha de folhas */
+  --sk2: #2a2d34;
+
+  --bk-serif: 'Newsreader', Georgia, serif;
+  --bk-sans: 'Manrope', system-ui, sans-serif;
+  --bk-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bk-turn: 1.1s cubic-bezier(0.45, 0.05, 0.2, 1);
+
+  background: #070809;
+  color: var(--ink);
+  font-family: var(--bk-sans);
+  overflow: hidden;
+  cursor: auto;
+}
+
+/* A textura de ruído do visual antigo ficaria por cima do cenário. */
+body.book-mode::before { display: none; }
+
+.bk {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(1200px 720px at 50% 38%, #262930 0%, #121317 58%, #070809 100%);
+  color: var(--ink);
+  font-family: var(--bk-sans);
+}
+
+/* A fonte dos botões já é herdada pelo reset do Tailwind; repetir aqui venceria as classes. */
+.bk button { cursor: pointer; }
+.bk button:disabled { opacity: 0.35; cursor: default; }
+
+/* Anel de foco: claro sobre o cenário, amarelo sobre o papel e sobre a capa. */
+.bk :focus-visible { outline: 2px solid var(--st); outline-offset: 2px; }
+.bk .bk-paper :focus-visible { outline-color: var(--lk); }
+.bk .bk-cover :focus-visible { outline-color: var(--ac); }
+/* A página recebe foco por código depois da virada; o anel em volta dela inteira só distrai. */
+.bk .bk-face:focus { outline: none; }
+
+.bk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── Botões ── */
+.bk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 23px;
+  font: 600 14px/1 var(--bk-sans);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.bk-btn.is-primary { background: var(--ac); color: var(--oa); }
+.bk-btn.is-primary:hover { background: #ffe14d; }
+.bk-btn.is-ghost { background: transparent; border-color: var(--ln2); color: var(--ink); }
+.bk-btn.is-ghost:hover { border-color: var(--ink); }
+.bk-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.bk-round {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--ln2);
+  border-radius: 50%;
+  background: var(--cd);
+  color: var(--ink);
+}
+
+/* ── Topo: nome, currículo e idioma ── */
+.bk-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 28px;
+}
+.bk-brand {
+  min-width: 0;
+  min-height: 44px;
+  overflow: hidden;
+  font: 500 22px/1.2 var(--bk-serif);
+  letter-spacing: -0.01em;
+  color: var(--st);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bk-top-actions { flex: none; display: flex; align-items: center; gap: 10px; }
+.bk-resume {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--ln);
+  border-radius: 24px;
+  background: var(--pl);
+  color: var(--st);
+  font: 600 13px/1 var(--bk-sans);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.bk-resume:hover { border-color: var(--ln2); }
+.bk-lang {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--ln);
+  border-radius: 24px;
+  background: var(--pl);
+}
+.bk-lang button {
+  min-width: 46px;
+  min-height: 44px;
+  border-radius: 22px;
+  color: var(--tx);
+  font: 600 12px var(--bk-mono);
+}
+.bk-lang button[aria-pressed='true'] { background: var(--ac); color: var(--oa); }
+
+/* ── Cena e livro ── */
+.bk-anchor {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 8px);
+  z-index: 1;
+  width: 0;
+  height: 0;
+  perspective: 2400px;
+}
+.bk-tilt { transform-style: preserve-3d; transition: transform 0.3s ease-out; }
+.bk-book {
+  position: absolute;
+  left: calc(var(--pw) * -1);
+  top: calc(var(--ph) / -2);
+  width: calc(var(--pw) * 2);
+  height: var(--ph);
+  transform-style: preserve-3d;
+  transition: transform var(--bk-turn);
+}
+.bk-shadow {
+  position: absolute;
+  right: 3%;
+  bottom: -30px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.42);
+  filter: blur(22px);
+  transform: translateZ(-30px);
+  transition: left 1.1s;
+}
+/* Marcador pendurado junto à lombada. */
+.bk-ribbon {
+  position: absolute;
+  left: calc(50% + 44px);
+  bottom: -26px;
+  width: 22px;
+  height: 70px;
+  background: var(--ac);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+}
+
+/* ── Folhas e faces ── */
+.bk-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform var(--bk-turn);
+}
+/* O miolo é menor que a capa, que sobra 10px em cima, embaixo e na borda de fora. */
+.bk-leaf.is-inner { top: 10px; width: calc(50% - 10px); height: calc(100% - 20px); }
+
+.bk-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.bk-face.is-back { transform: rotateY(180deg); }
+.bk-face:not([data-state='on']) { pointer-events: none; }
+.bk-face[data-state='off'] .bk-ct { visibility: hidden; }
+
+.bk-paper {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--pp);
+  color: var(--ink);
+}
+.bk-paper.is-R { box-shadow: inset 16px 0 24px -16px rgba(20, 34, 31, 0.3); }
+.bk-paper.is-L { box-shadow: inset -16px 0 24px -16px rgba(20, 34, 31, 0.3); }
+
+/* Capa dura com o papel colado por dentro; os filetes simulam a pilha de folhas na borda. */
+.bk-board { background: var(--cv); border-radius: 4px 14px 14px 4px; box-shadow: 0 30px 60px -24px rgba(8, 30, 27, 0.55); }
+.bk-board.is-back { border-radius: 14px 4px 4px 14px; box-shadow: none; }
+.bk-board > .bk-paper { position: absolute; }
+.bk-board > .bk-paper.is-R {
+  inset: 10px 10px 10px 0;
+  box-shadow: inset 16px 0 24px -16px rgba(20, 34, 31, 0.3), 2px 0 0 var(--sk1), 4px 0 0 var(--pp), 6px 0 0 var(--sk2);
+}
+.bk-board > .bk-paper.is-L {
+  inset: 10px 0 10px 10px;
+  box-shadow: inset -16px 0 24px -16px rgba(20, 34, 31, 0.3), -2px 0 0 var(--sk1), -4px 0 0 var(--pp), -6px 0 0 var(--sk2);
+}
+
+.bk-cover {
+  display: flex;
+  flex-direction: column;
+  border-radius: 4px 14px 14px 4px;
+  background: var(--cv);
+  color: var(--oc);
+  box-shadow: inset 12px 0 0 rgba(0, 0, 0, 0.2), inset 13px 0 0 rgba(255, 255, 255, 0.08), 0 30px 60px -24px rgba(8, 30, 27, 0.55);
+}
+
+/* ── Página: conteúdo que rola por dentro e rodapé fixo ── */
+.bk-ct {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 38px 46px 0;
+}
+/* Conteúdo maior que a página rola aqui dentro em vez de cortar. As margens negativas levam
+   a barra de rolagem para perto da borda do papel e dão folga para o anel de foco. */
+.bk-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin: -6px -34px 0 -6px;
+  padding: 6px 34px 8px 6px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ln2) transparent;
+}
+.bk-body > * { flex-shrink: 0; }
+
+.bk-fo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding-top: 8px;
+  font: 500 11px/1 var(--bk-mono);
+  letter-spacing: 0.08em;
+  color: var(--mu);
+}
+.bk-fo button {
+  min-height: 44px;
+  padding: 0 2px;
+  color: var(--lk);
+  font: 600 12px/1 var(--bk-mono);
+  letter-spacing: 0.04em;
+}
+.bk-fo button:hover { color: var(--ink); }
+
+.bk-ey {
+  font: 500 12px/1.3 var(--bk-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lk);
+}
+.bk-h2 { margin-top: 8px; font: 500 46px/1.05 var(--bk-serif); letter-spacing: -0.01em; }
+
+/* ── Barra de capítulos ── */
+.bk-nav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+.bk-nav .bk-round { width: 48px; height: 48px; background: var(--pl); }
+.bk-chapters {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--ln);
+  border-radius: 27px;
+  background: var(--pl);
+}
+.bk-chapters button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 22px;
+  color: var(--tx);
+  font: 600 13px var(--bk-sans);
+  white-space: nowrap;
+}
+.bk-chapters button:hover { color: var(--ink); }
+.bk-chapters button[aria-current='page'] { background: var(--ac); color: var(--oa); }
+.bk-chapters-num { font: 600 11px var(--bk-mono); opacity: 0.85; }

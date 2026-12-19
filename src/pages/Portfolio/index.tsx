@@ -1,6 +1,6 @@
-import { DepthPortfolio } from '@/site/DepthPortfolio'
+import { BookPortfolio } from '@/site/BookPortfolio'
 
-/** A vitrine pública é uma viagem em profundidade: ver src/site. */
+/** A vitrine pública é um livro 3D: ver src/site. */
 export function PortfolioPage() {
-  return <DepthPortfolio />
+  return <BookPortfolio />
 }
