@@ -49,11 +49,10 @@
 }
 
 /* ─── PALETA SUAVE ─── 
-   Vale para o portfólio público (site-mode) e para o painel admin (admin-mode). As duas
-   classes vão no body enquanto a respectiva tela está montada: redefinem as mesmas
-   variáveis que todo o site já consome, então componentes reaproveitados e modais abertos
-   por portal, fora da árvore, mudam de cor sozinhos. */
-body.site-mode,
+   Vale para o painel admin (admin-mode). A classe vai no body enquanto o painel está
+   montado: redefine as mesmas variáveis que os componentes já consomem, então componentes
+   reaproveitados e modais abertos por portal, fora da árvore, mudam de cor sozinhos.
+   A vitrine pública tem a paleta própria em src/site/book.css (book-mode). */
 body.admin-mode {
   --bg: #f6f4f9;
   --bg2: #efecf5;
@@ -82,81 +81,9 @@ body.admin-mode {
 }
 
 /* A textura de ruído do visual antigo não combina com a superfície lisa. */
-body.site-mode::before,
 body.admin-mode::before { display: none; }
 
-/* ─── SKILLS MARQUEE ─── */
-.skills-marquee-wrap {
-  position: relative;
-  overflow: hidden;
-  padding: 20px 0;
-}
-/* As mascaras ficam no invólucro, e nao no contêiner que rola: dentro dele elas andariam
-   junto com os cartoes. */
-.skills-marquee-wrap::before,
-.skills-marquee-wrap::after {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0;
-  width: 160px;
-  z-index: 2;
-  pointer-events: none;
-}
-.skills-marquee-wrap::before {
-  left: 0;
-  background: linear-gradient(to right, var(--bg), transparent);
-}
-.skills-marquee-wrap::after {
-  right: 0;
-  background: linear-gradient(to left, var(--bg), transparent);
-}
-
-/* A rolagem e nativa: e ela que da o arraste com o dedo no celular e no tablet, com a inercia
-   do proprio sistema. pan-y deixa o gesto vertical passar direto para a pagina. */
-.skills-marquee-scroller {
-  overflow-x: auto;
-  overflow-y: hidden;
-  touch-action: pan-y;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  cursor: grab;
-}
-.skills-marquee-scroller::-webkit-scrollbar { display: none; }
-.skills-marquee-scroller.is-dragging { cursor: grabbing; }
-/* Durante o arraste o texto nao pode ser selecionado, senao o gesto vira selecao. */
-.skills-marquee-scroller.is-dragging * { user-select: none; }
-
-.skills-marquee-track { display: flex; width: max-content; }
-.skills-marquee-group { display: flex; }
-
-.skill-card-hover {
-  width: 140px;
-  height: 140px;
-  flex-shrink: 0;
-  margin-right: 16px;
-  background: var(--surface);
-  cursor: default;
-}
-.skill-card-hover::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, var(--green-glow), transparent);
-  opacity: 0;
-  transition: opacity 0.25s;
-}
-.skill-card-hover:hover::after { opacity: 1; }
-.skill-card-hover:hover img {
-  filter: grayscale(0%) drop-shadow(0 0 8px var(--green)) !important;
-  transform: scale(1.1);
-}
-.skill-card-hover:hover .skill-name { color: var(--green) !important; }
-.skill-card-hover:hover {
-  border-color: var(--green) !important;
-  transform: translateY(-6px);
-  box-shadow: 0 16px 40px oklch(72% 0.25 160 / 0.15);
-}
-
+/* ─── SKILLS ─── */
 /* Marca de reserva para habilidade sem icone. */
 .skill-monogram {
   display: grid;
@@ -168,87 +95,4 @@ body.admin-mode::before { display: none; }
   border: 1px solid var(--border-bright);
   background: linear-gradient(150deg, var(--green-glow), transparent 70%);
   user-select: none;
-}
-
-/* Nivel de dominio: o card enche de baixo para cima ate a altura da porcentagem cadastrada no
-   painel, e o numero aparece grande no meio da area cheia. O icone e o nome recuam para o
-   fundo enquanto isso, senao disputariam a leitura com o numero. */
-.skill-level-fill {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--level, 0%);
-  z-index: 2;
-  background:
-    radial-gradient(60% 60% at 50% 50%, oklch(92% 0.08 200 / 0.42), transparent 72%),
-    linear-gradient(to top, var(--cyan), var(--green));
-  opacity: 0.92;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.skill-card-hover:hover .skill-level-fill { transform: scaleY(1); }
-
-/* Fica fora do preenchimento para o scaleY nao achatar o texto. Meio da area cheia = metade
-   da altura dela. */
-.skill-level-big {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--level, 0%) / 2);
-  z-index: 3;
-  text-align: center;
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: #fff;
-  text-shadow: 0 0 14px oklch(98% 0.02 200 / 0.55);
-  opacity: 0;
-  transform: translateY(calc(50% + 8px));
-  transition: opacity 0.3s ease 0.12s, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
-}
-.skill-card-hover:hover .skill-level-big {
-  opacity: 1;
-  transform: translateY(50%);
-}
-
-/* Recuo do conteudo original enquanto o nivel esta em cena. */
-.skill-card-hover .skill-icon-wrap,
-.skill-card-hover .skill-name {
-  transition: opacity 0.3s ease;
-}
-.skill-card-hover:hover .skill-icon-wrap,
-.skill-card-hover:hover .skill-name { opacity: 0.12; }
-
-/* Sem hover (toque) o preenchimento nao entra: sessenta e dois cartoes cheios de cor
-   esconderiam todos os icones. Ali o nivel aparece discreto, no canto. */
-.skill-level-corner {
-  position: absolute;
-  top: 9px;
-  right: 11px;
-  z-index: 3;
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  color: var(--green);
-  display: none;
-}
-@media (hover: none), (pointer: coarse) {
-  .skill-level-corner { display: block; }
-  .skill-level-fill,
-  .skill-level-big { display: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skill-level-fill,
-  .skill-level-big { transition: opacity 0.2s ease; }
-  .skill-card-hover:hover .skill-level-fill { transform: scaleY(1); }
-  .skill-card-hover:hover .skill-level-big { transform: translateY(50%); }
-}
-
-/* ─── KEYFRAMES ─── */
-/* Cursor piscante da maquina de escrever (TypewriterText). */
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
 }
