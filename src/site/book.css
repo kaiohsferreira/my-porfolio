@@ -411,3 +411,465 @@ body.book-mode::before { display: none; }
 
 /* Página fora de vista não gasta quadro animando. */
 .bk-face[data-state='off'] * { animation-play-state: paused; }
+
+/* ── Peças comuns dos capítulos ── */
+.bk-h2.is-big { font-size: 58px; }
+.bk-lead { margin-top: 14px; font-size: 15px; line-height: 1.55; color: var(--tx); }
+.bk-label { font: 600 12px var(--bk-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mu); }
+.bk-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+
+/* ── Sobre mim ── */
+.bk-about-figure { flex: 1 0 auto; display: grid; place-items: center; min-height: 190px; padding: 12px 0; }
+/* Selo Ex Libris: entra quando o perfil não tem foto. Com foto, o mesmo anel a emoldura. */
+.bk-seal {
+  display: block;
+  width: 176px;
+  height: 176px;
+  padding: 7px;
+  border: 1.5px solid var(--lk);
+  border-radius: 50%;
+  transform: rotate(-6deg);
+}
+.bk-seal.has-photo { transform: none; }
+.bk-seal.has-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.bk-seal-ring {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  border: 1px dashed var(--lk);
+  border-radius: 50%;
+  color: var(--lk);
+}
+.bk-seal-label { font: 600 11px var(--bk-mono); letter-spacing: 0.18em; }
+.bk-seal-label.is-tight { letter-spacing: 0.1em; }
+.bk-seal-initials { font: italic 500 64px/1 var(--bk-serif); }
+
+/* Os números do perfil, em duas colunas alinhadas: rótulo e valor. */
+.bk-facts {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  border-bottom: 1px solid var(--ln);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.bk-facts > div { display: contents; }
+.bk-facts dt {
+  padding: 12px 24px 12px 0;
+  border-top: 1px solid var(--ln);
+  font: 600 12px/1.7 var(--bk-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.bk-facts dd { padding: 12px 0; border-top: 1px solid var(--ln); font-weight: 600; }
+
+.bk-bio { display: flex; flex-direction: column; gap: 18px; font: 400 18.5px/1.6 var(--bk-serif); color: var(--ink); }
+/* Capitular no primeiro parágrafo. */
+.bk-bio p:first-child::first-letter {
+  float: left;
+  padding: 6px 10px 0 0;
+  font-size: 4.1em;
+  line-height: 0.82;
+  color: var(--lk);
+}
+
+/* ── Skills: estantes ── */
+.bk-shelves { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+.bk-shelves button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 60px;
+  padding: 8px 18px;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--cd);
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.bk-shelves button:hover { border-color: var(--ln2); }
+.bk-shelves button[aria-pressed='true'] { border-color: var(--ac); background: var(--ac); color: var(--oa); }
+.bk-shelves-num { font: 600 12px var(--bk-mono); opacity: 0.8; }
+.bk-shelves-name { flex: 1; min-width: 0; font: 500 20px/1.15 var(--bk-serif); }
+.bk-shelves-count { flex: none; font: 600 12px var(--bk-mono); }
+
+/* ── Skills: fichário giratório ── */
+.bk-binder-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.bk-binder-head h3 { min-width: 0; font: 500 28px/1.1 var(--bk-serif); }
+.bk-binder-head span { flex: none; font: 600 13px var(--bk-mono); color: var(--mu); }
+.bk-binder { position: relative; height: 480px; margin-top: 6px; }
+/* As fichas somem no papel em cima e embaixo, como se entrassem no fichário. */
+.bk-binder::before,
+.bk-binder::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 70px;
+  pointer-events: none;
+}
+.bk-binder::before { top: 0; background: linear-gradient(var(--pp), transparent); }
+.bk-binder::after { bottom: 0; background: linear-gradient(transparent, var(--pp)); }
+.bk-card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 110px;
+  margin-top: -55px;
+  padding: 16px 22px;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--cd);
+  box-shadow: 0 16px 28px -18px rgba(20, 34, 31, 0.5);
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.4s;
+}
+.bk-card-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 66px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--sf);
+}
+.bk-card-icon.has-image { background: var(--oc); }
+.bk-card-icon img { width: 40px; height: 40px; object-fit: contain; }
+/* O monograma é compartilhado com o painel admin; aqui ele veste as cores do livro. */
+.bk .skill-monogram { border: 0; background: none; color: var(--lk); font-family: var(--bk-mono); font-weight: 600; }
+.bk-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.bk-card-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.bk-card-name { min-width: 0; font: 500 25px/1.1 var(--bk-serif); overflow-wrap: anywhere; }
+.bk-card-level { flex: none; font: 600 14px var(--bk-mono); color: var(--lk); }
+.bk-card-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: var(--sf); }
+.bk-card-bar span { display: block; height: 100%; border-radius: 3px; background: var(--lk); }
+.bk-binder-controls { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.bk-binder-controls input { flex: 1; min-width: 0; height: 44px; accent-color: var(--lk); cursor: pointer; }
+
+/* ── Experiência: linha do tempo em duas páginas ── */
+.bk-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin: 22px 0 0 6px;
+  border-left: 1px solid var(--ln);
+}
+/* Na página da direita a linha começa no alto, sem o título por cima. */
+.bk-timeline:first-child { margin-top: 6px; gap: 26px; }
+.bk-timeline li { position: relative; padding-left: 26px; }
+.bk-timeline-dot {
+  position: absolute;
+  left: -6px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--lk);
+  border-radius: 50%;
+  background: var(--pp);
+}
+.bk-timeline li.is-current .bk-timeline-dot {
+  left: -7px;
+  top: 2px;
+  width: 13px;
+  height: 13px;
+  border-color: var(--ink);
+  background: var(--ac);
+}
+.bk-timeline-period {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font: 500 12px/1.2 var(--bk-mono);
+  letter-spacing: 0.04em;
+  color: var(--mu);
+}
+.bk-timeline-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--ac);
+  color: var(--oa);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bk-timeline h3 { margin: 6px 0 2px; font: 500 22px/1.2 var(--bk-serif); }
+.bk-timeline-company { font-size: 13px; font-weight: 700; color: var(--lk); }
+.bk-timeline-text { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--tx); white-space: pre-line; }
+
+/* ── Projetos: carrossel 3D de molduras de navegador ── */
+.bk-carousel { position: relative; height: 410px; margin-top: 14px; touch-action: pan-y; }
+.bk-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 78%;
+  overflow: hidden;
+  border: 1px solid var(--ln);
+  border-radius: 12px;
+  background: var(--cd);
+  box-shadow: 0 26px 40px -22px rgba(20, 34, 31, 0.55);
+  transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.2, 1), opacity 0.4s;
+}
+.bk-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--sf);
+}
+.bk-frame-bar i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--ln2); }
+.bk-frame-bar span {
+  min-width: 0;
+  margin-left: 8px;
+  overflow: hidden;
+  font: 500 11px var(--bk-mono);
+  color: var(--mu);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.bk-frame-shot { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--sf); }
+.bk-frame-shot img { width: 100%; height: 100%; object-fit: cover; }
+.bk-frame-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  font: 500 12px var(--bk-mono);
+  color: var(--tx);
+  text-align: center;
+}
+/* Cobre a moldura que está de lado: clicar nela a traz para a frente. */
+.bk-frame-pick { position: absolute; inset: 0; z-index: 2; border-radius: 12px; }
+.bk-carousel-controls { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; margin-top: 8px; }
+.bk-carousel-controls span { min-width: 150px; font: 600 13px var(--bk-mono); color: var(--tx); text-align: center; }
+
+.bk-project { display: flex; flex-direction: column; gap: 16px; }
+.bk-project h3 { font: 500 42px/1.05 var(--bk-serif); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+.bk-project-text { font-size: 17px; line-height: 1.6; color: var(--tx); white-space: pre-line; }
+.bk-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font: 600 13px var(--bk-mono); color: var(--lk); }
+.bk-tags li { padding: 7px 12px; border-radius: 6px; background: var(--sf); }
+.bk-project .bk-actions { margin-top: 6px; }
+
+/* ── Contato: abertura e links ── */
+.bk-contact-lead { max-width: 440px; margin-top: 20px; font: 400 24px/1.4 var(--bk-serif); color: var(--tx); }
+.bk-links { margin-top: auto; padding-top: 30px; }
+.bk-links li { border-bottom: 1px solid var(--ln); }
+.bk-links li:first-child { border-top: 1px solid var(--ln); }
+.bk-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
+  color: var(--lk);
+  font: 500 22px var(--bk-serif);
+  text-decoration: none;
+}
+.bk-links a:hover { color: var(--ink); }
+.bk-links-name { min-width: 0; }
+.bk-links-url { display: inline-flex; gap: 6px; min-width: 0; max-width: 60%; font: 600 13px var(--bk-mono); }
+.bk-links-url span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ── Contato: o formulário como página de carta ── */
+.bk-letter-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.bk-letter-note { margin-top: 8px; font: 400 20px/1.35 var(--bk-serif); color: var(--tx); }
+.bk-stamp {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 66px;
+  height: 80px;
+  border: 2px dashed var(--ln2);
+  border-radius: 4px;
+  transform: rotate(4deg);
+}
+.bk-stamp span {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 60px;
+  background: var(--ac);
+  color: var(--oa);
+  font: 600 15px var(--bk-mono);
+}
+.bk-letter { display: flex; flex-direction: column; gap: 20px; margin-top: 22px; }
+.bk-letter-row { display: flex; flex-wrap: wrap; gap: 20px; }
+.bk-letter-row .bk-field { flex: 1 1 180px; min-width: 0; }
+.bk-field label {
+  display: block;
+  font: 600 12px var(--bk-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.bk-field input,
+.bk-field textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 1.5px solid var(--ln2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 16px/1.4 var(--bk-sans);
+}
+.bk-field input::placeholder,
+.bk-field textarea::placeholder { color: var(--mu); opacity: 0.85; }
+/* Papel pautado: uma linha a cada 34px, que rola junto com o texto. */
+.bk-field textarea {
+  padding: 4px 2px 0;
+  border-bottom: 0;
+  background-image: repeating-linear-gradient(var(--pp) 0 33px, var(--ln) 33px 34px);
+  background-attachment: local;
+  line-height: 34px;
+  resize: none;
+}
+.bk-field input[aria-invalid='true'] { border-bottom-color: var(--er); }
+/* O preenchimento automático do navegador pintaria o campo de claro sobre o papel escuro. */
+.bk-field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  box-shadow: 0 0 0 40px var(--pp) inset;
+  caret-color: var(--ink);
+}
+.bk-field-error { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--er); }
+.bk-letter-send { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.bk-letter-status { font-size: 14px; font-weight: 600; color: var(--lk); }
+.bk-letter-status.is-error { color: var(--er); }
+
+/* ─── PRÉVIA DE PROJETO: uma janela de navegador ───
+   Portal no body, fora da cena 3D; usa os mesmos tokens do livro. */
+.pv-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9995;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 36px);
+  background: rgba(7, 8, 9, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: pv-fade 0.25s ease both;
+}
+.pv-backdrop :focus-visible { outline: 2px solid var(--lk); outline-offset: 2px; }
+.pv-window {
+  display: flex;
+  flex-direction: column;
+  width: min(1280px, 100%);
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ln);
+  border-radius: 22px;
+  background: var(--pp);
+  color: var(--ink);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.6);
+  animation: pv-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes pv-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pv-rise { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: none; } }
+
+.pv-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px 12px 18px;
+  border-bottom: 1px solid var(--ln);
+  background: var(--cd);
+}
+.pv-lights { display: flex; gap: 7px; flex-shrink: 0; }
+.pv-lights i { width: 11px; height: 11px; border-radius: 50%; background: var(--ln2); }
+.pv-lights i:first-child { background: var(--ac); }
+.pv-title { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.pv-title strong {
+  overflow: hidden;
+  font: 500 19px var(--bk-serif);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pv-host {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--sf);
+  font: 500 12px var(--bk-mono);
+  color: var(--tx);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* Cadeado desenhado em CSS, sem depender de fonte de ícones. */
+.pv-lock { position: relative; width: 8px; height: 6px; border-radius: 1.5px; background: var(--mu); margin-top: 3px; flex-shrink: 0; }
+.pv-lock::before { content: ''; position: absolute; left: 1.5px; bottom: 5px; width: 5px; height: 5px; border: 1.5px solid var(--mu); border-bottom: 0; border-radius: 4px 4px 0 0; }
+.pv-open { flex-shrink: 0; min-height: 44px; }
+.pv-close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--ln2);
+  border-radius: 50%;
+  background: var(--cd);
+  color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pv-close:hover { border-color: var(--ac); background: var(--ac); color: var(--oa); }
+
+.pv-body { position: relative; flex: 1; min-height: 0; background: var(--sf); }
+.pv-body iframe { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.pv-state {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--sf);
+  text-align: center;
+}
+.pv-state p { margin: 0; font-size: 15px; color: var(--tx); }
+.pv-spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--ln2);
+  border-top-color: var(--ac);
+  border-radius: 50%;
+  animation: pv-spin 0.8s linear infinite;
+}
+@keyframes pv-spin { to { transform: rotate(360deg); } }
+
+.pv-note {
+  margin: 0;
+  padding: 9px 18px;
+  border-top: 1px solid var(--ln);
+  background: var(--cd);
+  font-size: 12.5px;
+  color: var(--mu);
+}
+
+@media (max-width: 640px) {
+  .pv-backdrop { padding: 0; }
+  .pv-window { border: 0; border-radius: 0; }
+  .pv-lights, .pv-host, .pv-open-label { display: none; }
+  .pv-bar { gap: 10px; padding: 10px 12px; }
+}

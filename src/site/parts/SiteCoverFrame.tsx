@@ -7,7 +7,8 @@ import { buildPreviewUrl } from '@/lib/site-preview'
  * móvel espremida que um iframe de 500px receberia.
  */
 const VIRTUAL_WIDTH = 1440
-const ASPECT = 9 / 16
+/** Proporção padrão da capa (altura / largura). */
+const DEFAULT_ASPECT = 9 / 16
 
 /**
  * Usa a própria página inicial do projeto como capa do card.
@@ -24,7 +25,7 @@ const ASPECT = 9 / 16
  * nenhum no console. Já perdi duas rodadas de depuração com exatamente esse sintoma. Como são
  * poucos projetos, carregar direto é mais barato do que a fragilidade.
  */
-export function SiteCoverFrame({ url, name }: { url: string; name: string }) {
+export function SiteCoverFrame({ url, name, aspect = DEFAULT_ASPECT }: { url: string; name: string; aspect?: number }) {
   const boxRef = useRef<HTMLDivElement>(null)
   const [scale, setScale] = useState(0)
 
@@ -38,7 +39,9 @@ export function SiteCoverFrame({ url, name }: { url: string; name: string }) {
       if (width > 0) setScale(width / VIRTUAL_WIDTH)
     }
 
-    measure(box.getBoundingClientRect().width)
+    // offsetWidth, e não getBoundingClientRect: a capa vive dentro do livro, que é escalado e
+    // girado em 3D, e a medida precisa ser a do layout, antes dos transforms.
+    measure(box.offsetWidth)
 
     const observer = new ResizeObserver(([entry]) => measure(entry.contentRect.width))
     observer.observe(box)
@@ -60,7 +63,7 @@ export function SiteCoverFrame({ url, name }: { url: string; name: string }) {
             top: 0,
             left: 0,
             width: VIRTUAL_WIDTH,
-            height: VIRTUAL_WIDTH * ASPECT,
+            height: VIRTUAL_WIDTH * aspect,
             border: 'none',
             transformOrigin: 'top left',
             transform: `scale(${scale})`,

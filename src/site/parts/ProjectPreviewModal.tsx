@@ -93,7 +93,7 @@ export function ProjectPreviewModal({
             </span>
           </div>
 
-          <a className="site-btn pv-open" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+          <a className="bk-btn is-ghost pv-open" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
             <span className="pv-open-label">{t('Abrir em nova aba', 'Open in new tab')}</span> ↗
           </a>
           <button ref={closeRef} type="button" className="pv-close" onClick={onClose} aria-label={t('Fechar prévia', 'Close preview')}>
@@ -107,7 +107,7 @@ export function ProjectPreviewModal({
               {unavailable ? (
                 <>
                   <p>{t('Este projeto não pôde ser exibido aqui dentro.', 'This project could not be displayed here.')}</p>
-                  <a className="site-btn site-btn-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  <a className="bk-btn is-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                     {t('Abrir em nova aba', 'Open in new tab')} ↗
                   </a>
                 </>

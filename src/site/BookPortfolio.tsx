@@ -1,11 +1,16 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { useLanguage } from '@/context/LanguageContext'
 import { usePortfolioContent } from '@/context/PortfolioContentContext'
 import { BookContext, type BookContextValue } from './book/BookContext'
 import { ChapterNav } from './book/ChapterNav'
 import { Leaf, Page } from './book/Leaf'
 import { useBook } from './book/useBook'
+import { AboutBio, AboutOpening } from './chapters/AboutPages'
+import { ContactLetter, ContactOpening } from './chapters/ContactPages'
 import { CoverPage } from './chapters/CoverPage'
+import { ExperienceContinued, ExperienceOpening } from './chapters/ExperiencePages'
+import { ProjectCarousel, ProjectDetails } from './chapters/ProjectsPages'
+import { SkillBinder, SkillShelves, useSkillShelves } from './chapters/SkillsPages'
 import './book.css'
 
 /** Inclinação fixa do livro sobre a mesa, em graus. */
@@ -43,8 +48,12 @@ function canScrollInside(target: EventTarget | null, deltaY: number, root: HTMLE
  */
 export function BookPortfolio() {
   const { lang, setLang, t } = useLanguage()
-  const { profile } = usePortfolioContent()
+  const { profile, projects } = usePortfolioContent()
   const book = useBook()
+  // Skills e projetos ocupam duas folhas cada: o estado de cada capítulo fica aqui em cima.
+  const shelves = useSkillShelves()
+  const [pickedProject, setPickedProject] = useState(0)
+  const projectIndex = Math.max(0, Math.min(pickedProject, projects.length - 1))
   const { page, side, narrow, still, scale, pageWidth, pageHeight, go, next, prev } = book
 
   const rootRef = useRef<HTMLDivElement>(null)
@@ -232,49 +241,49 @@ export function BookPortfolio() {
                   <CoverPage />
                 </Page>
                 <Page spread={1} side="L" variant="board" backLabel={t('Capa', 'Cover')}>
-                  <h2 className="bk-h2">{chapters[1]}</h2>
+                  <AboutOpening />
                 </Page>
               </Leaf>
 
               <Leaf index={1} inner>
                 <Page spread={1} side="R">
-                  {null}
+                  <AboutBio />
                 </Page>
                 <Page spread={2} side="L">
-                  <h2 className="bk-h2">{chapters[2]}</h2>
+                  <SkillShelves state={shelves} />
                 </Page>
               </Leaf>
 
               <Leaf index={2} inner>
                 <Page spread={2} side="R">
-                  {null}
+                  <SkillBinder state={shelves} />
                 </Page>
                 <Page spread={3} side="L">
-                  <h2 className="bk-h2">{chapters[3]}</h2>
+                  <ExperienceOpening />
                 </Page>
               </Leaf>
 
               <Leaf index={3} inner>
                 <Page spread={3} side="R">
-                  {null}
+                  <ExperienceContinued />
                 </Page>
                 <Page spread={4} side="L">
-                  <h2 className="bk-h2">{chapters[4]}</h2>
+                  <ProjectCarousel index={projectIndex} onChange={setPickedProject} />
                 </Page>
               </Leaf>
 
               <Leaf index={4} inner>
                 <Page spread={4} side="R">
-                  {null}
+                  <ProjectDetails index={projectIndex} />
                 </Page>
                 <Page spread={5} side="L">
-                  <h2 className="bk-h2">{chapters[5]}</h2>
+                  <ContactOpening />
                 </Page>
               </Leaf>
 
               <Leaf index={5}>
                 <Page spread={5} side="R" variant="board">
-                  {null}
+                  <ContactLetter />
                 </Page>
               </Leaf>
             </div>
