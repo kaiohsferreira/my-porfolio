@@ -4,6 +4,7 @@ import { usePortfolioContent } from '@/context/PortfolioContentContext'
 import { BookContext, type BookContextValue } from './book/BookContext'
 import { ChapterNav } from './book/ChapterNav'
 import { Leaf, Page } from './book/Leaf'
+import { NightSky } from './book/NightSky'
 import { useBook } from './book/useBook'
 import { AboutBio, AboutOpening } from './chapters/AboutPages'
 import { ContactLetter, ContactOpening } from './chapters/ContactPages'
@@ -202,6 +203,8 @@ export function BookPortfolio() {
   return (
     <BookContext.Provider value={context}>
       <div ref={rootRef} className={narrow ? 'bk is-narrow' : 'bk'} style={rootStyle}>
+        <NightSky />
+
         <header className="bk-top">
           <button type="button" className="bk-brand" onClick={() => go(0)}>
             {profile.fullName}

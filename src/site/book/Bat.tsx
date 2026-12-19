@@ -34,3 +34,14 @@ export function CoverBat() {
     </div>
   )
 }
+
+/** Morcego pequeno do fundo: só a silhueta, duas asas e o corpo. */
+export function SkyBat() {
+  return (
+    <div className="bk-skybat">
+      <Wing side="left" />
+      <Wing side="right" />
+      <span className="bk-skybat-body" />
+    </div>
+  )
+}
