@@ -42,7 +42,9 @@ export function normalizeSkillIconName(value: string) {
 }
 
 export function getIconifyIconUrl(name: string, options?: { height?: number; color?: string }) {
-  const encodedName = encodeURIComponent(name)
+  // A API responde em /{conjunto}/{icone}.svg. O formato antigo com dois-pontos
+  // (/{conjunto}:{icone}.svg) passou a devolver 404, e todo icone caia no monograma.
+  const encodedName = name.split(':').map(encodeURIComponent).join('/')
   const params = new URLSearchParams()
 
   if (options?.height) params.set('height', String(options.height))
