@@ -350,3 +350,64 @@ body.book-mode::before { display: none; }
 .bk-chapters button:hover { color: var(--ink); }
 .bk-chapters button[aria-current='page'] { background: var(--ac); color: var(--oa); }
 .bk-chapters-num { font: 600 11px var(--bk-mono); opacity: 0.85; }
+
+/* ── Capa ── */
+/* Filete interno, a 20px da borda (32px do lado da lombada). */
+.bk-cover::before {
+  content: '';
+  position: absolute;
+  inset: 20px 20px 20px 32px;
+  border: 1px solid rgba(243, 246, 242, 0.28);
+  border-radius: 2px 8px 8px 2px;
+  pointer-events: none;
+}
+.bk-cover .bk-ct {
+  padding: calc(var(--pw) * 0.085) calc(var(--pw) * 0.085) calc(var(--pw) * 0.075) calc(var(--pw) * 0.105);
+}
+.bk-cover-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.bk-cover-label {
+  font: 500 12px/1.5 var(--bk-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oc2);
+}
+.bk-cover-main { margin-top: auto; padding-top: 16px; }
+.bk-cover-headline { font: 600 13px/1.4 var(--bk-sans); letter-spacing: 0.02em; color: var(--oc2); }
+.bk-cover-name {
+  margin-top: 10px;
+  font: 500 calc(var(--pw) * var(--name-size, 0.172)) / 0.94 var(--bk-serif);
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+.bk-cover-name em { font-style: italic; }
+.bk-cover-where { display: flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 15px; color: var(--oc2); }
+.bk-cover-where svg { flex: none; }
+.bk-cover-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.bk-btn.is-on-cover { background: transparent; border-color: rgba(243, 246, 242, 0.5); color: var(--oc); }
+.bk-btn.is-on-cover:hover { border-color: var(--oc); }
+.bk-cover-hint { margin-top: 22px; font: 500 12px var(--bk-mono); letter-spacing: 0.06em; color: var(--oc2); }
+
+/* ── Morcego da capa: cada asa gira em torno do ombro e o conjunto flutua ── */
+.bk-bat {
+  position: relative;
+  flex: none;
+  width: calc(var(--pw) * 0.5);
+  height: calc(var(--pw) * 0.3);
+  color: var(--ac);
+  animation: bk-bob 1.7s ease-in-out infinite alternate;
+}
+.bk-bat-wing { position: absolute; top: 12%; width: 43%; }
+.bk-bat-wing svg { display: block; width: 100%; }
+.bk-bat-wing.is-left { right: 50%; margin-right: 3%; transform-origin: right center; animation: bk-flap-l 0.34s ease-in-out infinite alternate; }
+.bk-bat-wing.is-left svg { transform: scaleX(-1); }
+.bk-bat-wing.is-right { left: 50%; margin-left: 3%; transform-origin: left center; animation: bk-flap-r 0.34s ease-in-out infinite alternate; }
+.bk-bat-bones { stroke: var(--cv); stroke-opacity: 0.38; }
+.bk-bat-body { position: absolute; left: 50%; top: 18%; display: block; width: 14%; margin-left: -7%; }
+.bk-bat-eye { fill: var(--cv); }
+
+@keyframes bk-bob { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+@keyframes bk-flap-l { from { transform: perspective(520px) rotateY(16deg); } to { transform: perspective(520px) rotateY(-60deg); } }
+@keyframes bk-flap-r { from { transform: perspective(520px) rotateY(-16deg); } to { transform: perspective(520px) rotateY(60deg); } }
+
+/* Página fora de vista não gasta quadro animando. */
+.bk-face[data-state='off'] * { animation-play-state: paused; }

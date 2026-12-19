@@ -5,6 +5,7 @@ import { BookContext, type BookContextValue } from './book/BookContext'
 import { ChapterNav } from './book/ChapterNav'
 import { Leaf, Page } from './book/Leaf'
 import { useBook } from './book/useBook'
+import { CoverPage } from './chapters/CoverPage'
 import './book.css'
 
 /** Inclinação fixa do livro sobre a mesa, em graus. */
@@ -228,7 +229,7 @@ export function BookPortfolio() {
 
               <Leaf index={0}>
                 <Page spread={0} side="R" variant="cover">
-                  <h1 className="bk-h2">{profile.fullName}</h1>
+                  <CoverPage />
                 </Page>
                 <Page spread={1} side="L" variant="board" backLabel={t('Capa', 'Cover')}>
                   <h2 className="bk-h2">{chapters[1]}</h2>
